@@ -1,5 +1,7 @@
 # Midnight Apex
 
+[Play Midnight Apex in your browser](https://midnight-apex-eight.vercel.app/)
+
 A single-player street racer built with Three.js, WebGL 2, TypeScript and Vite. Explore Port Meridian's 51.2 km of connected roads, including 110 intersections across six districts and a sweeping expressway over the bay. The six cars vary in handling, acceleration, engine sounds, paint and boost endurance.
 
 ![Free roam in Midtown](screenshots/free-roam.png)

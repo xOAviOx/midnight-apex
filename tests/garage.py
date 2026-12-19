@@ -58,14 +58,18 @@ with sync_playwright() as playwright:
         else:
             key.down("r")
         wait("__apex.audio.rev > .92")
-        page.wait_for_timeout(170)
-        rpm, signal, peak = run("""() => {
+        # Chrome can start the audio clock after the first animation frames.
+        # Sample a full buffer at high revs, allowing for a cold audio device.
+        rpm, signal, peak = wait("""() => {
+          if (__apex.audio.rev < .92) return false;
           const wave=new Float32Array(meter.fftSize);
           meter.getFloatTimeDomainData(wave);
+          const signal = Math.max(...wave)-Math.min(...wave);
+          if (signal <= 0.02) return false;
           const spec=new Float32Array(meter.frequencyBinCount);
           meter.getFloatFrequencyData(spec);
-          return [__apex.audio.rpm,Math.max(...wave)-Math.min(...wave),spec.indexOf(Math.max(...spec))]
-        }""")
+          return [__apex.audio.rpm,signal,spec.indexOf(Math.max(...spec))]
+        }""", timeout=5000).json_value()
         assert signal > 0.02 and 5800 < rpm <= 9100, (sound, rpm, signal)
         peaks.add(peak)
         if i == 0:
