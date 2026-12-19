@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d13" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="/apex.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/meridian.png" as="image"/>
+  <title>Midnight Apex</title>
+  <style>
+    html, body, #app, #ui, #boot {position:fixed;inset:0;margin:0;overflow:hidden}
+    body {background:#080b0f;color:white;touch-action:none;user-select:none;-webkit-user-select:none}
+    #app canvas {display:block;width:100%;height:100%}
+    #ui {pointer-events:none}
+    #boot {background:linear-gradient(0deg,#06080cef,transparent 85%),url(/meridian.png) center/cover;z-index:50;transition:opacity .35s}
+    #boot>div {position:absolute;bottom:9%;left:6%;width:min(360px,74vw)}
+    #boot strong {font:italic 900 clamp(25px,4vw,42px) "Barlow Condensed",sans-serif}
+    #boot em {color:#ff4524}
+    #boot .bar {margin:14px 0;height:3px;background:#fff3}
+    #boot i {display:block;height:100%;width:1%;background:#ff4524;transition:width .18s}
+    #boot .step {font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.17em}
+    #boot.done {opacity:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui"></div>
+  <div id="boot"><div><strong>MIDNIGHT <em>APEX</em></strong><div class="bar"><i></i></div><div class="step">Starting engine</div></div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

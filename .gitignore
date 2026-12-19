@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.DS_Store
+.vercel
+.env
+.env.*
+*.log
+/shot-*.png

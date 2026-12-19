@@ -1,0 +1,8 @@
+screenshots/
+tests/
+shot-*.png
+*.command
+*.md
+.venv/
+.env*
+*.log
